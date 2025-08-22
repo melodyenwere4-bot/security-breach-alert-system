@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-danger fw-bold">Security Alerts</h2>
+            <p class="text-muted">Welcome, {{ username }} 👋</p>
+        </div>
+        <div>
+            <a href="{{ url_for('add_alert') }}" class="btn btn-primary">Add Alert</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+        </div>
+    </div>
+
+    <ul class="list-group">
+        {% for alert in alerts %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ alert.message }}
+                <a href="{{ url_for('delete_alert', id=alert.id) }}" class="btn btn-danger btn-sm">Delete</a>
+            </li>
+        {% else %}
+            <li class="list-group-item text-muted">No alerts available</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
+
+
+
+
+
+
+
